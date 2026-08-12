@@ -1,0 +1,36 @@
+---
+/**
+ * Latest release tag, linking to the releases page.
+ *
+ * Renders nothing when the release cannot be read, rather than inventing a
+ * version — see data/github.js.
+ */
+import { site } from "virtual:starlight-gstack/config";
+import { getLatestVersion } from "../data/github.js";
+
+const { repo = site.github } = Astro.props;
+const tag = await getLatestVersion(repo);
+---
+
+{
+  tag && (
+    <a class="gs-release" href={`https://github.com/${repo}/releases`}>
+      {tag}
+    </a>
+  )
+}
+
+<style>
+  .gs-release {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--gs-radius);
+    color: var(--gs-dim);
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+
+  .gs-release:hover {
+    color: var(--gs-accent);
+  }
+</style>

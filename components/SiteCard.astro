@@ -1,0 +1,81 @@
+---
+/**
+ * A card linking to one sibling tool: its wordmark, its tagline, an arrow.
+ *
+ * Replaces the per-tool GtrackCard / GdiffCard pattern. Those only worked
+ * because gdash was the only site — with four sites each needing cards for
+ * the other three, that shape becomes twelve near-identical components across
+ * four repos. Everything here comes from sites.js.
+ */
+import { Icon } from "@astrojs/starlight/components";
+import Wordmark from "./Wordmark.astro";
+
+const { site: target } = Astro.props;
+---
+
+<a class="gs-card" href={target.url}>
+  <div class="gs-card__text">
+    <Wordmark tool={target.id} size="md" class="gs-card__mark" />
+    <p class="gs-card__tagline">{target.tagline}</p>
+  </div>
+  <Icon name="right-arrow" size="20px" class="gs-card__arrow" />
+</a>
+
+<style>
+  .gs-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.375rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--gs-radius);
+    background: var(--sl-color-bg);
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+
+  .gs-card:hover {
+    border-color: var(--gs-accent-edge);
+    background: var(--gs-panel);
+  }
+
+  .gs-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+
+  .gs-card__tagline {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+    text-wrap: pretty;
+  }
+
+  .gs-card__arrow {
+    flex-shrink: 0;
+    color: var(--gs-dim);
+    transition:
+      color 0.15s,
+      transform 0.15s;
+  }
+
+  .gs-card:hover .gs-card__arrow {
+    color: var(--gs-accent);
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gs-card__arrow {
+      transition: none;
+    }
+    .gs-card:hover .gs-card__arrow {
+      transform: none;
+    }
+  }
+</style>

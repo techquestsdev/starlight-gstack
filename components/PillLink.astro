@@ -1,0 +1,39 @@
+---
+/**
+ * Small bordered link chip used in the hero and header.
+ *
+ * Plain scoped CSS, not Tailwind — Tailwind 4 does not scan node_modules, so
+ * utility classes shipped from this package would silently produce no styles
+ * in a consumer build. Every component here follows that rule.
+ */
+const { href, target, class: className } = Astro.props;
+---
+
+<a class:list={["gs-pill", className]} href={href} target={target}>
+  <slot />
+</a>
+
+<style>
+  .gs-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2rem;
+    padding: 0 0.625rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--gs-radius);
+    background: var(--gs-panel);
+    color: var(--gs-dim);
+    font-size: 0.75rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.15s,
+      border-color 0.15s;
+  }
+
+  .gs-pill:hover {
+    color: var(--gs-accent);
+    border-color: var(--gs-accent-edge);
+  }
+</style>

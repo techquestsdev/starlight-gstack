@@ -1,0 +1,63 @@
+---
+/**
+ * Panel with a floating label tab, used as the explanatory half of a Showcase.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+const { header, icon } = Astro.props;
+---
+
+<div class="gs-box">
+  {
+    (icon || header) && (
+      <div class="gs-box__tab">
+        {icon && <Icon name={icon} size="14px" />}
+        <span>{header}</span>
+      </div>
+    )
+  }
+  <div class="gs-box__body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .gs-box {
+    position: relative;
+    width: 100%;
+    padding: 1.75rem 1rem 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--gs-radius);
+    background: var(--gs-panel);
+  }
+
+  @media (min-width: 64rem) {
+    .gs-box {
+      width: 32rem;
+      flex-shrink: 0;
+      padding: 2rem 1.5rem 1.5rem;
+    }
+  }
+
+  .gs-box__tab {
+    position: absolute;
+    top: -0.75rem;
+    left: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.1875rem 0.625rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--gs-radius);
+    background: var(--gs-surface);
+    color: var(--gs-accent);
+    font-size: var(--gs-label-size);
+    letter-spacing: var(--gs-label-track);
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .gs-box__body :global(> :first-child) {
+    margin-top: 0;
+  }
+</style>

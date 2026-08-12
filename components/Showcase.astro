@@ -1,0 +1,33 @@
+---
+/**
+ * A feature row: explanatory panel beside a piece of media, alternating sides.
+ * Stacks on narrow screens with the media first, so the thing worth looking at
+ * is above the fold.
+ */
+const { reversed } = Astro.props;
+---
+
+<div class:list={["gs-showcase", { "gs-showcase--reversed": reversed }]}>
+  <slot />
+</div>
+
+<style>
+  .gs-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .gs-showcase {
+      flex-direction: row;
+      gap: 2rem;
+    }
+
+    .gs-showcase--reversed {
+      flex-direction: row-reverse;
+    }
+  }
+</style>

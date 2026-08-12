@@ -88,6 +88,7 @@ export default function gstackTheme(options) {
             "starlight-gstack/styles/fonts.css",
             "starlight-gstack/styles/tokens.css",
             "starlight-gstack/styles/layout.css",
+            "starlight-gstack/styles/landing.css",
             ...(config.customCss ?? []),
           ],
 

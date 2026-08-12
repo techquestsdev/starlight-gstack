@@ -1,0 +1,35 @@
+---
+/**
+ * Renders a site's ASCII wordmark. `tool` defaults to the current site.
+ */
+import { getMark } from "../marks.js";
+import { site } from "virtual:starlight-gstack/config";
+
+const { tool = site.id, class: className, size = "md" } = Astro.props;
+const mark = getMark(tool);
+---
+
+<pre
+  aria-label={mark.label}
+  class:list={["gs-mark", `gs-mark--${size}`, className]}>{mark.lines[0]}
+{mark.lines[1]}</pre>
+
+<style>
+  .gs-mark {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    overflow: visible;
+  }
+
+  .gs-mark--sm {
+    font-size: 1rem;
+  }
+  .gs-mark--md {
+    font-size: 1.25rem;
+  }
+  .gs-mark--lg {
+    font-size: clamp(1.25rem, 0.9rem + 1.9vw, 2.25rem);
+  }
+</style>

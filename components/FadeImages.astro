@@ -1,0 +1,17 @@
+---
+/**
+ * Cross-fades between its children on a loop. Used for theme galleries.
+ */
+import "../styles/fade-images.css";
+---
+
+<div class="fadein">
+  <slot />
+</div>
+
+<style>
+  .fadein {
+    height: 100%;
+    width: 100%;
+  }
+</style>

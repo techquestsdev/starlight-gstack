@@ -20,6 +20,8 @@
       "default": "./index.js"
     },
     "./sites": "./sites.js",
+    "./marks": "./marks.js",
+    "./data/*": "./data/*",
     "./virtual": "./virtual.d.ts",
     "./components/*": "./components/*",
     "./styles/*": "./styles/*",

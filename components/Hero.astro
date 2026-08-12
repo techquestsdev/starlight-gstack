@@ -1,0 +1,106 @@
+---
+/**
+ * Landing hero: wordmark (slotted, since each site's mark is its own art),
+ * release tag, tagline, two calls to action, and a framed demo.
+ *
+ * Everything except the wordmark defaults from sites.js, so a site's landing
+ * page can be `<Hero videoUrl="overview"><MyLogo /></Hero>`.
+ */
+import { Icon } from "@astrojs/starlight/components";
+import ReleaseVersionButton from "./ReleaseVersionButton.astro";
+import Terminal from "./Terminal.astro";
+import { site } from "virtual:starlight-gstack/config";
+
+const {
+  tagline = site.tagline,
+  videoUrl,
+  githubUrl = `https://github.com/${site.github}`,
+  getStartedUrl = "/getting-started/",
+} = Astro.props;
+---
+
+<div class="gs-hero">
+  <div class="gs-hero__intro">
+    <slot />
+
+    <ReleaseVersionButton />
+
+    <h2 class="gs-display gs-hero__tagline">{tagline}</h2>
+
+    <div class="gs-hero__cta">
+      <a class="gs-cta gs-cta--primary" href={getStartedUrl}>
+        Get started <Icon name="right-arrow" size="16px" />
+      </a>
+      <a class="gs-cta" href={githubUrl} target="_blank">
+        View on GitHub <Icon name="external" size="16px" />
+      </a>
+    </div>
+  </div>
+
+  {
+    videoUrl && (
+      <Terminal className="gs-hero__demo">
+        <video autoplay loop muted playsinline>
+          <source src={`/${videoUrl}.webm`} type="video/webm" />
+          <source src={`/${videoUrl}.mp4`} type="video/mp4" />
+        </video>
+      </Terminal>
+    )
+  }
+</div>
+
+<style>
+  .gs-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .gs-hero__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Face and size come from the theme's `.gs-display`. Only spacing is set
+     here — a component-scoped rule cannot win a font-family fight against
+     `.sl-markdown-content :is(h2, …)` anyway, because Astro compiles scoped
+     styles with :where(), which has zero specificity. */
+  .gs-hero__tagline {
+    margin-block: 1.25rem 0;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 64rem) {
+    .gs-hero__tagline {
+      max-width: 30ch;
+    }
+  }
+
+  .gs-hero__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .gs-hero__cta {
+      flex-direction: row;
+    }
+  }
+
+  .gs-hero__demo {
+    width: 100%;
+    max-width: 50rem;
+  }
+
+  .gs-hero__demo video {
+    display: block;
+    width: 100%;
+  }
+</style>

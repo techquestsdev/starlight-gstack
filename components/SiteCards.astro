@@ -1,0 +1,28 @@
+---
+/**
+ * "The rest of the stack" — a card for every site except this one.
+ *
+ * Adding a fifth tool to sites.js makes it appear on all four existing
+ * landing pages with no further edits.
+ */
+import SiteCard from "./SiteCard.astro";
+import { SITES, site as currentSite } from "virtual:starlight-gstack/config";
+
+const { exclude = [] } = Astro.props;
+const others = SITES.filter((s) => s.id !== currentSite.id && !exclude.includes(s.id));
+---
+
+<div class="gs-cards not-content">
+  {others.map((s) => <SiteCard site={s} />)}
+</div>
+
+<style>
+  /* `not-content` in the markup above opts out of Starlight's
+     `:not(…) + :not(…) { margin-top: 1rem }` sibling rule, which would
+     otherwise offset every card after the first. */
+  .gs-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1rem;
+  }
+</style>

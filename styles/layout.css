@@ -101,10 +101,6 @@ body {
   counter-reset: gs-section;
 }
 
-/* `.gs-section` is the same treatment as an explicit class. Splash pages wrap
-   their content in a layout div, which puts their headings out of reach of the
-   direct-child selector — they opt in with the class instead. The counter still
-   increments correctly because counter-reset sits on the shared ancestor. */
 /* Starlight does NOT put headings directly in .sl-markdown-content — each one
    is wrapped in `<div class="sl-heading-wrapper level-hN">` alongside its
    anchor link. A `.sl-markdown-content > h2` selector therefore never matches
@@ -335,13 +331,19 @@ body {
   text-transform: uppercase;
 }
 
-/* ── links: underline is the signal, colour is the confirmation ────────── */
-.sl-markdown-content a:not(:where(.sl-link-card, .not-content *)) {
+/* ── links: underline is the signal, colour is the confirmation ────────────
+   `.gs-cta` and `.gs-card` are excluded because they are buttons and panels,
+   not prose links. Without the exclusion this rule repaints the primary CTA's
+   label in the accent — on an accent-filled background — and the button
+   renders as a solid block of colour with no readable text. */
+.sl-markdown-content
+  a:not(:where(.sl-link-card, .gs-cta, .gs-card, .not-content *)) {
   color: var(--gs-accent);
   text-decoration: none;
   border-bottom: 1px solid var(--gs-accent-edge);
 }
-.sl-markdown-content a:not(:where(.sl-link-card, .not-content *)):hover {
+.sl-markdown-content
+  a:not(:where(.sl-link-card, .gs-cta, .gs-card, .not-content *)):hover {
   border-bottom-color: var(--gs-accent);
 }
 

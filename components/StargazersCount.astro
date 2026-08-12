@@ -1,0 +1,26 @@
+---
+/**
+ * Star count chip for the current site's repo.
+ *
+ * Repo comes from sites.js rather than being hardcoded — the version this
+ * replaced pointed every site at techquestsdev/gdash.
+ *
+ * Renders nothing at all when the API is unreachable or unauthenticated. See
+ * data/github.js for why there is no placeholder number.
+ */
+import { Icon } from "@astrojs/starlight/components";
+import PillLink from "./PillLink.astro";
+import { site } from "virtual:starlight-gstack/config";
+import { getStars, compactCount } from "../data/github.js";
+
+const stars = await getStars(site.github);
+---
+
+{
+  stars !== null && (
+    <PillLink href={`https://github.com/${site.github}`} target="_blank">
+      <Icon name="github" size="16px" />
+      <span>{compactCount(stars)}</span>
+    </PillLink>
+  )
+}

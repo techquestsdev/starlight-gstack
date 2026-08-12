@@ -1,0 +1,27 @@
+---
+/**
+ * Terminal chrome around a screenshot or video.
+ *
+ * The title defaults to the current site's tool name, so a consumer only
+ * passes `title` when framing a *different* tool's output — e.g. gdash
+ * showing a gtrack pipeline.
+ */
+import "../styles/terminal.css";
+import { site } from "virtual:starlight-gstack/config";
+
+const { className, title = site.id, cols = "70x32" } = Astro.props;
+---
+
+<div class:list={["terminal", className]}>
+  <div class="top">
+    <div class="btns">
+      <span class="circle red"></span>
+      <span class="circle yellow"></span>
+      <span class="circle green"></span>
+    </div>
+    <div class="terminal-title">{title} -- {cols}</div>
+  </div>
+  <div class="body">
+    <slot />
+  </div>
+</div>
