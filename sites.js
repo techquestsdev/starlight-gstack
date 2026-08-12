@@ -12,6 +12,9 @@
  *
  * @typedef {object} Site
  * @property {string} id       Stable id, matches the binary name.
+ * @property {string} glyph    Single character for the header mark. Explicit
+ *                             rather than derived — gdash and gdiff share a
+ *                             second letter.
  * @property {string} label    Display label in the switcher.
  * @property {string} url      Public origin, no trailing slash.
  * @property {string} github   `owner/repo` on GitHub.
@@ -23,6 +26,7 @@
 export const SITES = [
   {
     id: "gstack",
+    glyph: "◈",
     label: "gstack",
     url: "https://gstack.techquests.dev",
     github: "techquestsdev/gstack",
@@ -31,6 +35,7 @@ export const SITES = [
   },
   {
     id: "gdash",
+    glyph: "▦",
     label: "gdash",
     url: "https://gdash.techquests.dev",
     github: "techquestsdev/gdash",
@@ -40,6 +45,7 @@ export const SITES = [
   },
   {
     id: "gtrack",
+    glyph: "◷",
     label: "gtrack",
     url: "https://gtrack.techquests.dev",
     github: "techquestsdev/gtrack",
@@ -49,6 +55,7 @@ export const SITES = [
   },
   {
     id: "gdiff",
+    glyph: "�",
     label: "gdiff",
     url: "https://gdiff.techquests.dev",
     github: "techquestsdev/gdiff",

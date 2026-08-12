@@ -19,9 +19,10 @@ const isLanding = Astro.locals.starlightRoute.id === "";
 
 <div class="gs-header">
   <a href="/" class="gs-brand" aria-label={`${site.label} home`}>
-    <span class="gs-brand__glyph" aria-hidden="true">
-      {site.id === "gstack" ? "◈" : site.id.charAt(1)}
-    </span>
+    {/* An explicit glyph per site, not a letter derived from the name —
+        `id.charAt(1)` gives "d" for both gdash and gdiff, so two of the four
+        sites had the same mark. */}
+    <span class="gs-brand__glyph" aria-hidden="true">{site.glyph}</span>
     <span class="gs-brand__name">
       g<span class="gs-brand__accent">{site.label.slice(1)}</span>
     </span>

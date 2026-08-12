@@ -1,5 +1,6 @@
 export interface Site {
   id: string;
+  glyph: string;
   label: string;
   url: string;
   github: string;
