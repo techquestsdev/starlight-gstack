@@ -1,0 +1,124 @@
+---
+/**
+ * Shared header for every gstack site.
+ *
+ * Replaces gdash's local Header.astro. That one branched on
+ * `Astro.locals.starlightRoute.id` to decide whether to show a "Docs" pill on
+ * the landing page and a "Companion" tag on the gtrack page; the first idea
+ * generalises (every site has a landing page), the second does not (gtrack is
+ * its own site now, not a companion section).
+ */
+import Search from "@astrojs/starlight/components/Search.astro";
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import SiteSwitcher from "./SiteSwitcher.astro";
+import { site, switcher } from "virtual:starlight-gstack/config";
+
+const isLanding = Astro.locals.starlightRoute.id === "";
+---
+
+<div class="gs-header">
+  <a href="/" class="gs-brand" aria-label={`${site.label} home`}>
+    <span class="gs-brand__glyph" aria-hidden="true">
+      {site.id === "gstack" ? "◈" : site.id.charAt(1)}
+    </span>
+    <span class="gs-brand__name">
+      g<span class="gs-brand__accent">{site.label.slice(1)}</span>
+    </span>
+  </a>
+
+  {switcher && <SiteSwitcher />}
+
+  <div class="gs-header__spacer"></div>
+
+  {
+    isLanding && (
+      <a href="/getting-started" class="gs-docs-link">
+        Docs
+      </a>
+    )
+  }
+
+  <Search />
+
+  <div class="gs-header__social">
+    <SocialIcons />
+  </div>
+
+  <ThemeSelect />
+</div>
+
+<style>
+  .gs-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 100%;
+    padding-inline: var(--sl-nav-pad-x);
+  }
+
+  .gs-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .gs-brand__glyph {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--gs-accent-glyph);
+    border-radius: var(--gs-radius);
+    color: var(--gs-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .gs-brand__name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+  }
+
+  .gs-brand__accent {
+    color: var(--gs-accent);
+  }
+
+  .gs-header__spacer {
+    flex: 1;
+  }
+
+  .gs-docs-link {
+    font-size: 0.6875rem;
+    letter-spacing: var(--gs-label-track);
+    text-transform: uppercase;
+    color: var(--gs-dim);
+    text-decoration: none;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--gs-radius);
+    white-space: nowrap;
+  }
+
+  .gs-docs-link:hover {
+    color: var(--gs-accent);
+    border-color: var(--gs-accent-edge);
+  }
+
+  .gs-header__social {
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 50rem) {
+    .gs-docs-link,
+    .gs-header__social {
+      display: none;
+    }
+  }
+</style>

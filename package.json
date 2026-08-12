@@ -1,0 +1,48 @@
+{
+  "name": "starlight-gstack",
+  "version": "0.1.0",
+  "description": "Shared Starlight theme for the gstack tool family — gstack, gdash, gtrack, gdiff.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techquestsdev/starlight-gstack.git"
+  },
+  "keywords": [
+    "starlight",
+    "starlight-plugin",
+    "astro",
+    "gstack"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./sites": "./sites.js",
+    "./virtual": "./virtual.d.ts",
+    "./components/*": "./components/*",
+    "./styles/*": "./styles/*",
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "sites.js",
+    "virtual.d.ts",
+    "components",
+    "styles",
+    "fonts",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.35.0 <0.36.0",
+    "astro": "^5.6.1"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.35.2",
+    "astro": "^5.6.1"
+  },
+  "packageManager": "pnpm@10.14.0"
+}

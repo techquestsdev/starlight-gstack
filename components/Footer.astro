@@ -1,0 +1,116 @@
+---
+/**
+ * Shared footer.
+ *
+ * Wraps Starlight's own footer parts (edit link, last-updated, prev/next) and
+ * appends the family strip — which doubles as the cross-site navigation on
+ * narrow screens, where the header switcher is hidden.
+ */
+import EditLink from "@astrojs/starlight/components/EditLink.astro";
+import LastUpdated from "@astrojs/starlight/components/LastUpdated.astro";
+import Pagination from "@astrojs/starlight/components/Pagination.astro";
+import { SITES, site as currentSite } from "virtual:starlight-gstack/config";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="gs-footer">
+  <div class="gs-footer__meta">
+    <EditLink />
+    <LastUpdated />
+  </div>
+
+  <Pagination />
+
+  <div class="gs-footer__strip">
+    <nav class="gs-footer__sites" aria-label="gstack tools">
+      {
+        SITES.map((s) => (
+          <a
+            href={s.id === currentSite.id ? "/" : s.url}
+            aria-current={s.id === currentSite.id ? "true" : undefined}
+          >
+            {s.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <p class="gs-footer__colophon">
+      <a href={`https://github.com/${currentSite.github}`}>source</a>
+      <span aria-hidden="true">·</span>
+      <span>built with <a href="https://charm.sh">Charm</a></span>
+      <span aria-hidden="true">·</span>
+      <span>© {year} Tech Quests</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .gs-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .gs-footer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    font-size: 0.75rem;
+  }
+
+  .gs-footer__meta:empty {
+    display: none;
+  }
+
+  .gs-footer__strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .gs-footer__sites {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .gs-footer__sites a {
+    font-size: 0.6875rem;
+    letter-spacing: var(--gs-label-track);
+    text-transform: uppercase;
+    color: var(--gs-dim);
+    text-decoration: none;
+  }
+
+  .gs-footer__sites a:hover {
+    color: var(--sl-color-white);
+  }
+
+  .gs-footer__sites a[aria-current="true"] {
+    color: var(--gs-accent);
+  }
+
+  .gs-footer__colophon {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.6875rem;
+    color: var(--gs-faint);
+  }
+
+  .gs-footer__colophon a {
+    color: var(--gs-dim);
+    text-decoration: none;
+  }
+
+  .gs-footer__colophon a:hover {
+    color: var(--gs-accent);
+  }
+</style>

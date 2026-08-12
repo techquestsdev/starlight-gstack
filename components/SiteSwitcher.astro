@@ -1,0 +1,71 @@
+---
+/**
+ * Cross-site switcher.
+ *
+ * This is the component that makes four separate Astro builds on four separate
+ * subdomains read as one product. Every site renders the same four entries in
+ * the same order; only the current one is marked.
+ *
+ * Entries are absolute cross-origin links by design — each site is its own
+ * deploy, so there is no shared router to lean on.
+ */
+import { SITES, site as currentSite } from "virtual:starlight-gstack/config";
+---
+
+<nav class="gs-switch" aria-label="gstack tools">
+  {
+    SITES.map((s) => {
+      const isCurrent = s.id === currentSite.id;
+      return (
+        <a
+          href={isCurrent ? "/" : s.url}
+          class:list={["gs-switch__item", { "gs-switch__item--on": isCurrent }]}
+          aria-current={isCurrent ? "true" : undefined}
+        >
+          {s.label}
+        </a>
+      );
+    })
+  }
+</nav>
+
+<style>
+  .gs-switch {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--gs-radius);
+    background: var(--gs-panel);
+  }
+
+  .gs-switch__item {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--gs-radius);
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    color: var(--gs-dim);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s, background-color 0.15s;
+  }
+
+  .gs-switch__item:hover {
+    color: var(--sl-color-white);
+    background: var(--gs-surface);
+  }
+
+  .gs-switch__item--on {
+    color: var(--gs-accent);
+    background: var(--gs-surface);
+    font-weight: 600;
+  }
+
+  /* Below the sidebar breakpoint the header is already tight; the switcher is
+     the first thing to go, since the footer carries the same links. */
+  @media (max-width: 50rem) {
+    .gs-switch {
+      display: none;
+    }
+  }
+</style>

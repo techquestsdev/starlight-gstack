@@ -1,0 +1,148 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   starlight-gstack · Datasheet — colour tokens
+   ══════════════════════════════════════════════════════════════════════════
+
+   Maps the Datasheet palette onto Starlight's own custom properties, so core
+   Starlight components pick it up without being overridden.
+
+   The one per-site value is --gs-accent, injected by the plugin from sites.js
+   (see index.js). Everything chromatic below derives from it with color-mix(),
+   which is why re-skinning a site is a single hex.
+
+   Dark is the primary design; light is warm paper rather than an inverted
+   screen — mono body copy on a cold white is where this look falls apart.
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── neutral ramp (dark) ─────────────────────────────────────────────── */
+  --gs-bg: #08090b;
+  --gs-panel: #0e1014;
+  --gs-surface: #14171d;
+  --gs-hairline: #1c1f26;
+  --gs-hairline-hi: #2a2e38;
+  --gs-text: #c3c9d4;
+  --gs-head: #f2f4f8;
+  --gs-dim: #767d8c;
+  --gs-faint: #454b57;
+  --gs-grid: #12141a;
+
+  /* Fallback so the theme still renders if the plugin's head injection is
+     missing (e.g. a component previewed in isolation). */
+  --gs-accent: #3ddc97;
+
+  /* ── Starlight neutral mapping ───────────────────────────────────────── */
+  --sl-color-white: var(--gs-head);
+  --sl-color-gray-1: #e2e5ec;
+  --sl-color-gray-2: var(--gs-text);
+  --sl-color-gray-3: #9aa1b0;
+  --sl-color-gray-4: var(--gs-dim);
+  --sl-color-gray-5: var(--gs-hairline);
+  --sl-color-gray-6: var(--gs-surface);
+  --sl-color-gray-7: var(--gs-panel);
+  --sl-color-black: var(--gs-bg);
+
+  --sl-color-bg: var(--gs-bg);
+  --sl-color-bg-nav: var(--gs-bg);
+  --sl-color-bg-sidebar: #0a0b0e;
+  --sl-color-bg-inline-code: var(--gs-panel);
+  --sl-color-bg-accent: var(--gs-accent);
+
+  --sl-color-hairline: var(--gs-hairline);
+  --sl-color-hairline-light: var(--gs-hairline);
+  --sl-color-hairline-shade: transparent;
+
+  --sl-color-text: var(--gs-text);
+  --sl-color-text-invert: var(--gs-bg);
+
+  /* ── accent ──────────────────────────────────────────────────────────── */
+  --sl-color-accent-low: color-mix(
+    in oklab,
+    var(--gs-accent) 18%,
+    var(--gs-bg)
+  );
+  --sl-color-accent: var(--gs-accent);
+  --sl-color-accent-high: color-mix(in oklab, var(--gs-accent) 80%, #ffffff);
+  --sl-color-text-accent: var(--gs-accent);
+
+  /* Tints used across the theme. Named by role, not by opacity, so the
+     structural sheet never hard-codes a color-mix. */
+  --gs-accent-wash: color-mix(in oklab, var(--gs-accent) 8%, transparent);
+  --gs-accent-edge: color-mix(in oklab, var(--gs-accent) 32%, transparent);
+  --gs-accent-glyph: color-mix(in oklab, var(--gs-accent) 45%, transparent);
+  --gs-code-string: color-mix(in oklab, var(--gs-accent) 75%, var(--gs-text));
+
+  /* ── syntax (near-monochrome; the accent carries strings only) ───────── */
+  --gs-syn-key: #e2e5ec;
+  --gs-syn-str: var(--gs-code-string);
+  --gs-syn-num: #9aa1b0;
+  --gs-syn-com: var(--gs-faint);
+
+  /* ── type ────────────────────────────────────────────────────────────── */
+  --sl-font:
+    "CommitMono", "CommitMonoFallback", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+  --sl-font-mono: var(--sl-font);
+  --gs-font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+
+  /* Uppercase micro-labels — nav groups, table headers, breadcrumbs, TOC. */
+  --gs-label-track: 0.18em;
+  --gs-label-size: 0.625rem;
+
+  /* ── chrome ──────────────────────────────────────────────────────────── */
+  --sl-nav-height: 3.75rem;
+  --sl-nav-pad-x: 1rem;
+  --gs-radius: 2px;
+  --gs-grid-size: 56px;
+  --gs-grain-opacity: 0.032;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Light — technical paper, not an inverted screen.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root[data-theme="light"] {
+  --gs-bg: #f7f7f4;
+  --gs-panel: #fbfbf9;
+  --gs-surface: #ecece7;
+  --gs-hairline: #dedcd4;
+  --gs-hairline-hi: #d4d2c8;
+  --gs-text: #3a3a36;
+  --gs-head: #141412;
+  --gs-dim: #82817a;
+  --gs-faint: #a8a79e;
+  --gs-grid: #e9e8e1;
+
+  --gs-accent: #0f8f63;
+
+  --sl-color-white: var(--gs-head);
+  --sl-color-gray-1: #24241f;
+  --sl-color-gray-2: var(--gs-text);
+  --sl-color-gray-3: #6a6a62;
+  --sl-color-gray-4: var(--gs-dim);
+  --sl-color-gray-5: var(--gs-hairline);
+  --sl-color-gray-6: var(--gs-surface);
+  --sl-color-gray-7: #f2f2ee;
+  --sl-color-black: var(--gs-bg);
+
+  --sl-color-bg: var(--gs-bg);
+  --sl-color-bg-nav: var(--gs-bg);
+  --sl-color-bg-sidebar: #f2f2ee;
+  --sl-color-bg-inline-code: #f0f0eb;
+
+  --sl-color-accent-low: color-mix(in oklab, var(--gs-accent) 14%, #ffffff);
+  --sl-color-accent: var(--gs-accent);
+  --sl-color-accent-high: color-mix(in oklab, var(--gs-accent) 80%, #000000);
+  --sl-color-text-accent: var(--gs-accent);
+
+  --gs-accent-wash: color-mix(in oklab, var(--gs-accent) 9%, transparent);
+  --gs-accent-edge: color-mix(in oklab, var(--gs-accent) 32%, transparent);
+  --gs-accent-glyph: color-mix(in oklab, var(--gs-accent) 45%, transparent);
+  --gs-code-string: color-mix(in oklab, var(--gs-accent) 85%, #000000);
+
+  --gs-syn-key: var(--gs-head);
+  --gs-syn-str: var(--gs-code-string);
+  --gs-syn-num: #6a6a62;
+  --gs-syn-com: var(--gs-faint);
+
+  /* Grain reads as dirt on paper — near-kill it in light. */
+  --gs-grain-opacity: 0.012;
+}
