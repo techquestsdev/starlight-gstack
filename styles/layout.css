@@ -186,12 +186,29 @@ body {
   border-radius: var(--gs-radius) !important;
 }
 
-/* ── tables as spec grids ──────────────────────────────────────────────── */
+/* ── tables as spec grids ──────────────────────────────────────────────────
+   `display: table` is load-bearing. Starlight ships
+   `.sl-markdown-content table { display: block; overflow: auto }` so wide
+   tables scroll on narrow screens — but a block-level <table> sizes its
+   internal table box to content, so `width: 100%` stretches only the outer
+   block and the cells stop partway across, leaving a dead strip on the right
+   with no seams and a header background that ends mid-row.
+
+   Restore real table layout at reading widths, and re-enable the scroll
+   behaviour only where it is actually needed. */
 .sl-markdown-content.sl-markdown-content table {
+  display: table;
+  width: 100%;
   border: 1px solid var(--sl-color-hairline);
   border-collapse: collapse;
   font-size: 0.8125rem;
-  width: 100%;
+}
+
+@media (max-width: 50rem) {
+  .sl-markdown-content.sl-markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 .sl-markdown-content.sl-markdown-content :is(th, td) {
   border: 0;
