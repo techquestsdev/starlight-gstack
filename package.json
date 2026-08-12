@@ -26,16 +26,7 @@
     "./fonts/*": "./fonts/*",
     "./package.json": "./package.json"
   },
-  "files": [
-    "index.js",
-    "index.d.ts",
-    "sites.js",
-    "virtual.d.ts",
-    "components",
-    "styles",
-    "fonts",
-    "README.md"
-  ],
+  "_comment_files": "Deliberately no `files` array. This package is consumed as a git dependency, so the tarball is the repo minus .gitignore — listing files by hand means every new module must be remembered, and forgetting one fails at runtime in the consumer rather than at publish time. That is exactly how code-theme.js shipped missing in v0.1.0.",
   "peerDependencies": {
     "@astrojs/starlight": ">=0.35.0 <0.36.0",
     "astro": "^5.6.1"
